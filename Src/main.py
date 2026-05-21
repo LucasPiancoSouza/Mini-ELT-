@@ -1,7 +1,9 @@
 import pandas 
 #pandas transforma o csv em um dataframe, que é uma estrutura de dados tabular, 
 # semelhante a uma planilha
+import sqlite3
 
+conexao = sqlite3.connect("database/smartphone.db")
 data_frame = pandas.read_csv("Data/Bruto/Bruto.csv")
 
 #Mostra as Primeiras linha do DataFrame
@@ -43,3 +45,24 @@ data_frame.loc[mascara, "addiction_level"] = (
     )
 
 print(data_frame["addiction_level"].isnull().sum())
+
+#Conta quantas vezes cada valor aparece 
+print(data_frame["addiction_level"].value_counts())
+
+#to_csv - Salva em csv, dentro do parenteses tem o caminho aonde vai salvar
+#index=False - normalmente o pandas cria uma coluna extra, com o index=False evita isso
+data_frame.to_csv("data/processado/smartphone_processado.csv", index = False)
+
+#to_sql - coverte para sql depois vem o nome da tabela , em seguida vem a conexao com o banco 
+# if_exists="replace" 
+# Significa: se a tabela já existir: apague e recrie
+data_frame.to_sql("smartphone_usage", conexao, if_exists="replace", index=False)
+
+# SELECT * - Seleciona tudo da tabela 
+#LIMIT 5 - Só pega 5 linhas
+#pandas.read_sql - Executa SQL e transforma o resultado em DataFrame.
+consulta = pandas.read_sql("SELECT * FROM smartphone_usage LIMIT 5", conexao)
+
+print(consulta)
+
+conexao.close()

@@ -32,12 +32,18 @@ Os dados tratados serão salvos em:
 ## Estrutura do projeto
 
 ```txt
-mini-etl-smartphone/
+mini-etl/
 │
 ├── data/
 │   ├── bruto/
+|   |   ├── Bruto.csv
 │   └── processado/
+|       ├── smartphone_processado.csv
 │
 ├── database/
+|    ├── smartphone.db
+|
 ├── src/
+|    ├── main.py
+|
 └── README.md
